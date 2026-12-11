@@ -40,6 +40,15 @@ def browser_context_args(browser_context_args, base_url, user):
 
 
 @pytest.fixture
+def authed_page(page, user):
+    """Home aberta com a sessão injetada; se o app não reconhecer o token, falha como ERROR no setup."""
+    page.goto("/")
+    # pré-condição de infraestrutura, não tela sob teste: por isso o locator fica aqui e não em um Page Object
+    expect(page.get_by_role("link", name=user["username"])).to_be_visible()
+    return page
+
+
+@pytest.fixture
 def cleanup_articles(api, user):
     """Após cada teste, apaga todos os artigos do usuário do worker.
 

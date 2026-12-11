@@ -17,3 +17,4 @@ Os cenários de UI exigem login via API com o token injetado no navegador antes 
 - `browser_context_args` tem escopo session no pytest-playwright, igual à fixture `user`: um token por worker, e cada teste recebe um contexto novo já autenticado.
 - Testes de API não pedem `page`, então não abrem navegador nem resolvem essa fixture.
 - A URL da UI fica só no `pytest.ini`, e `page.goto("/")` usa caminho relativo.
+- A fixture `authed_page` abre a home e confirma o usuário na navbar antes de entregar a página. Se a sessão não for reconhecida, o pytest reporta `ERROR at setup` em vez de um timeout no editor, apontando a causa e não o sintoma. O locator fica no `conftest.py` por ser pré-condição de infraestrutura, não tela sob teste. Custo medido: ~2 s de setup por teste de UI.

@@ -8,7 +8,8 @@ from conduit.pages.profile_page import ProfilePage
 
 
 @pytest.mark.usefixtures("cleanup_articles")
-def test_artigo_publicado_aparece_na_pagina_e_no_perfil(page: Page, user):
+def test_artigo_publicado_aparece_na_pagina_e_no_perfil(authed_page: Page, user):
+    page = authed_page
     article = new_article()
     editor = EditorPage(page)
     editor.open()
