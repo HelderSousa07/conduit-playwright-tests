@@ -13,7 +13,8 @@ expect.set_options(timeout=EXPECT_TIMEOUT_MS)
 
 @pytest.fixture(scope="session")
 def api_context(playwright: Playwright):
-    context = playwright.request.new_context(base_url=API_URL)
+    # a API pública já travou 30 s numa chamada; 15 s falha antes e deixa o retry do CI agir
+    context = playwright.request.new_context(base_url=API_URL, timeout=15_000)
     yield context
     context.dispose()
 
