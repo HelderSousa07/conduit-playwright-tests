@@ -91,6 +91,7 @@ Comportamentos do ambiente verificados por requisição direta e no navegador em
 **6. O ambiente oscila.**
 - 10–11/12: em 9 execuções paralelas locais, 4 tiveram erro de infraestrutura (`net::ERR_CONNECTION_CLOSED`, timeout de 30 s na API, `/api/user` lento no setup).
 - 11/12: em 4 execuções locais com o comando do CI, 2 tiveram erro de infraestrutura (`ECONNRESET` no TLS da API, perfil sem artigos por 10 s).
+- 11/12, 13h: 5 execuções seguidas com o comando do CI, 30 de 30 testes aprovados, nenhum rerun.
 - Latência de `GET /api/user`: ~4,4 s medidos em 10/12 e 0,31 s em 11/12.
 - No CI, a instalação de pacotes do sistema chegou a levar 12 min por lentidão do espelho apt.
 - Na suíte: timeout de asserções de 10 s, timeout de 15 s nas chamadas de API e 1 retry no CI (ADRs 006 e 008).
