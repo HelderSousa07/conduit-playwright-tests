@@ -18,3 +18,6 @@ class EditorPage:
         self.description.fill(article["description"])
         self.body.fill(article["body"])
         self.publish_button.click()
+
+    def error(self, text: str):
+        return self.page.get_by_text(text, exact=True)
