@@ -6,6 +6,10 @@ from conduit.data import new_user
 
 API_URL = "https://conduit-api.bondaracademy.com/api/"  # barra final: as rotas do cliente são relativas
 
+# /api/user medido em ~4,4 s e editor em ~5,2 s no ambiente público; ~2x de margem sobre o padrão de 5 s
+EXPECT_TIMEOUT_MS = 10_000
+expect.set_options(timeout=EXPECT_TIMEOUT_MS)
+
 
 @pytest.fixture(scope="session")
 def api_context(playwright: Playwright):
