@@ -26,3 +26,10 @@ def user(api_context):
 @pytest.fixture
 def api(api_context, user):
     return ConduitApi(api_context, user["token"])
+
+
+@pytest.fixture(scope="session")
+def browser_context_args(browser_context_args, base_url, user):
+    # sessão injetada na criação do contexto: a primeira página já carrega logada
+    session = {"origin": base_url, "localStorage": [{"name": "jwtToken", "value": user["token"]}]}
+    return {**browser_context_args, "storage_state": {"cookies": [], "origins": [session]}}
