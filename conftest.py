@@ -37,3 +37,18 @@ def browser_context_args(browser_context_args, base_url, user):
     # sessão injetada na criação do contexto: a primeira página já carrega logada
     session = {"origin": base_url, "localStorage": [{"name": "jwtToken", "value": user["token"]}]}
     return {**browser_context_args, "storage_state": {"cookies": [], "origins": [session]}}
+
+
+@pytest.fixture
+def cleanup_articles(api, user):
+    """Após cada teste, apaga todos os artigos do usuário do worker.
+
+    Seguro só porque o usuário é exclusivo do worker e os testes do worker rodam em série:
+    se o escopo de `user` mudar, esta limpeza passa a apagar artigos de outros testes.
+    """
+    yield
+    response = api.list_articles(user["username"])
+    expect(response).to_be_ok()
+    # apaga todos antes de conferir, para um DELETE com erro não impedir os outros
+    statuses = {a["slug"]: api.delete_article(a["slug"]).status for a in response.json()["articles"]}
+    assert all(status == 204 for status in statuses.values()), f"limpeza incompleta: {statuses}"

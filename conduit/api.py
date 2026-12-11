@@ -18,6 +18,10 @@ class ConduitApi:
     def login(self, email: str, password: str) -> APIResponse:
         return self.request.post("users/login", data={"user": {"email": email, "password": password}})
 
+    def list_articles(self, author: str) -> APIResponse:
+        # o padrão da API é 20 por página; limit explícito para não depender dele
+        return self.request.get("articles", params={"author": author, "limit": 100}, headers=self._headers())
+
     def create_article(self, article: dict) -> APIResponse:
         return self.request.post("articles", data={"article": article}, headers=self._headers())
 
