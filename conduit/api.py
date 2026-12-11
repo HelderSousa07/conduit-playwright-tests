@@ -22,6 +22,9 @@ class ConduitApi:
         # o padrão da API é 20 por página; limit explícito para não depender dele
         return self.request.get("articles", params={"author": author, "limit": 100}, headers=self._headers())
 
+    def get_article(self, slug: str) -> APIResponse:
+        return self.request.get(f"articles/{slug}", headers=self._headers())
+
     def create_article(self, article: dict) -> APIResponse:
         return self.request.post("articles", data={"article": article}, headers=self._headers())
 
