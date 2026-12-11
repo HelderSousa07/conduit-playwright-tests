@@ -8,7 +8,7 @@ from conduit.pages.editor_page import EditorPage
 
 # a UI publica em /api/articles/ (com barra); a regex aceita as duas formas
 ARTICLES_URL = re.compile(r"/api/articles/?$")
-# mesmo formato de erro que a API real usa; o front exibe "<chave> <mensagem>"
+# formato dos erros de validação da API (422), o único que o front exibe como "<chave> <mensagem>"
 ERROR_BODY = '{"errors": {"server": ["indisponível"]}}'
 
 

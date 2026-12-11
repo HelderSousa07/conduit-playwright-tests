@@ -10,7 +10,7 @@ O cenário B3 exige interceptar `POST /api/articles` com 500 e validar que a UI 
 - Servidor de mock ou HAR: estrutura desproporcional para uma rota.
 
 ## Decisão
-`page.route` com regex ancorada (`/api/articles/?$`). O handler responde 500 só para POST e repassa os demais métodos com `route.fallback()`. O corpo segue o formato de erro da API (`{"errors": {...}}`), para exercitar o caminho de exibição de erro do app.
+`page.route` com regex ancorada (`/api/articles/?$`). O handler responde 500 só para POST e repassa os demais métodos com `route.fallback()`. O corpo segue o formato de erro de validação da API (`{"errors": {...}}`), para exercitar o caminho de exibição de erro do app.
 
 Asserções, todas após a resposta mockada:
 1. a resposta foi 500, prova de que o mock foi usado;
@@ -22,5 +22,5 @@ Asserções, todas após a resposta mockada:
 
 ## Consequências
 - Nenhum dado real é criado no caminho feliz do teste. Se a regex deixar de casar, o POST real passa, o teste falha esperando a resposta e a limpeza por autor remove o artigo criado (verificado com um mutante da regex).
-- Com 500 sem corpo, a tela não quebra mas não exibe nenhuma mensagem. Registrado em "Achados" no README, sem cenário adicional.
+- A API usa três formatos de erro (`{status, message}` no 401, `{message}` no 403, `{errors}` no 422) e o front só exibe o último; com corpo vazio ou nos outros formatos, a tela não quebra mas não mostra mensagem nenhuma. Registrado em "Achados" no README, sem cenário adicional.
 - A mensagem validada é a que o mock define, no formato `<chave> <mensagem>` que o front monta.
